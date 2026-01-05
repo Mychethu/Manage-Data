@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Person Confirmation</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e2e3e9 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .delete-container {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .warning-icon {
+      font-size: 4em;
+      margin-bottom: 20px;
+      color: #f44336;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+
+    .person-details {
+      background-color: #f5f5f5;
+      padding: 20px;
+      border-radius: 5px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .detail-row {
+      margin-bottom: 15px;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: #666;
+      font-weight: 600;
+      display: inline-block;
+      width: 120px;
+    }
+
+    .detail-value {
+      color: #333;
+      font-weight: bold;
+    }
+
+    .warning-message {
+      color: #f44336;
+      font-weight: bold;
+      margin: 20px 0;
+      padding: 15px;
+      background-color: #ffebee;
+      border-radius: 5px;
+      border-left: 4px solid #f44336;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-confirm {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .btn-confirm:hover {
+      background-color: #da190b;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+    }
+
+    .btn-cancel {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .btn-cancel:hover {
+      background-color: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="delete-container">
+    <div class="warning-icon">⚠️</div>
+    <h1>Delete Person</h1>
+    
+    <div class="person-details">
+      <div class="detail-row">
+        <span class="detail-label">Name:</span>
+        <span class="detail-value"><%= person.name %></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Age:</span>
+        <span class="detail-value"><%= person.age %></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Gender:</span>
+        <span class="detail-value"><%= person.gender %></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Mobile:</span>
+        <span class="detail-value"><%= person.mobileNumber %></span>
+      </div>
+    </div>
+
+    <div class="warning-message">
+      This action cannot be undone. Are you sure you want to permanently delete this person?
+    </div>
+
+    <form action="/person/<%= person._id %>/confirm-delete" method="POST" style="display: inline-block; width: 100%;">
+      <div class="button-group">
+        <button type="submit" class="btn-confirm">Yes, Delete</button>
+        <button type="button" class="btn-cancel" onclick="window.history.back()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
